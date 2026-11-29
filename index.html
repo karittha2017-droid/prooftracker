@@ -78,7 +78,7 @@
       transform: rotate(90deg) scale(1.2);
     }
 
-    /* ลูกเล่นน่ารักๆ สำหรับ 3 ปุ่ม Navigation Tabs */
+    /* ลูกเล่นน่ารักๆ สำหรับ Navigation Tabs */
     .nav-tab-cute {
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.25s ease;
     }
@@ -109,7 +109,7 @@
       35% { transform: translateY(-5px) scale(1.22) rotate(-6deg); }
       70% { transform: translateY(-1px) scale(1.1) rotate(4deg); }
     }
-    #tab-folders:hover .nav-icon {
+    #tab-folders:hover .nav-icon, #tab-schedule:hover .nav-icon {
       animation: cuteFolderBounce 0.5s ease-out forwards;
     }
 
@@ -201,6 +201,21 @@
     </div>
   </div>
 
+  <!-- MODAL: ยืนยันการดำเนินการ (Custom Confirm Modal) -->
+  <div id="customConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[90] p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl bg-amber-100 dark:bg-amber-900/50 p-2 rounded-xl">⚠️</span>
+        <h3 id="confirmModalTitle" class="text-base font-bold text-slate-800 dark:text-slate-100">ยืนยันการดำเนินการ</h3>
+      </div>
+      <p id="confirmModalMessage" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeConfirmModal(false)" class="px-4 py-2 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl font-semibold">ยกเลิก</button>
+        <button type="button" onclick="closeConfirmModal(true)" class="px-4 py-2 text-xs bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-semibold shadow-sm">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
   <!-- หน้าจอเข้าสู่ระบบ / สมัครสมาชิก (Auth Screen) -->
   <div id="authScreen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="glass-card max-w-md w-full p-8 rounded-3xl shadow-2xl border border-purple-100 dark:border-slate-700 space-y-6">
@@ -258,13 +273,16 @@
         </div>
 
         <!-- Navigation Tabs & Accessibility Controls -->
-        <div class="flex items-center gap-1.5 order-2 lg:order-3 shrink-0">
+        <div class="flex items-center gap-1.5 order-2 lg:order-3 shrink-0 overflow-x-auto">
           <nav class="flex gap-1.5 bg-black/20 p-1 rounded-xl text-xs sm:text-sm backdrop-blur-sm">
             <button onclick="switchTab('tasks')" id="tab-tasks" class="nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">✨</span><span>รายการงาน</span>
             </button>
             <button onclick="switchTab('folders')" id="tab-folders" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">📁</span><span>แฟ้มวิชา</span>
+            </button>
+            <button onclick="switchTab('schedule')" id="tab-schedule" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+              <span class="nav-icon">📅</span><span>ตารางเรียน</span>
             </button>
             <button onclick="switchTab('trash')" id="tab-trash" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">🗑️</span><span>ถังขยะ</span><span id="trash-count" class="inline-block text-xs bg-white/25 px-1.5 py-0.5 rounded-full ml-0.5">0</span>
@@ -413,7 +431,54 @@
         </div>
       </div>
 
-      <!-- VIEW 3: ถังขยะ -->
+      <!-- VIEW 3: ภาพตารางเรียนส่วนตัว (เพิ่ม / อัปเดต / ลบ ได้) -->
+      <div id="view-schedule" class="hidden space-y-6 relative z-10">
+        <div class="glass-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-lg space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 p-1.5 rounded-xl">📅</span> ภาพตารางเรียนของฉัน
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">อัปโหลดภาพตารางเรียนเก็บไว้ดูได้ตลอด สามารถเปลี่ยนรูปหรือลบรูปได้ทุกเมื่อ</p>
+            </div>
+
+            <!-- ปุ่มจัดการภาพตารางเรียน (เพิ่ม / เปลี่ยนรูป / ลบรูป) -->
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="file" id="myScheduleUploadInput" accept="image/*" class="hidden" onchange="uploadOrUpdateScheduleImage(event)">
+              <button type="button" onclick="document.getElementById('myScheduleUploadInput').click()" id="btnUploadScheduleImg"
+                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+                <span>📤</span> <span id="btnUploadScheduleText">เพิ่มภาพตารางเรียน</span>
+              </button>
+              <button type="button" onclick="deleteScheduleImage()" id="btnDeleteScheduleImg"
+                class="hidden px-4 py-2 bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 hover:bg-rose-100 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                <span>🗑️</span> <span>ลบรูป</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- พื้นที่แสดงภาพตารางเรียน -->
+          <div id="scheduleImageEmptyState" class="py-14 text-center border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl bg-slate-50/50 dark:bg-slate-800/40 space-y-3">
+            <span class="text-5xl block">🖼️</span>
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">ยังไม่มีภาพตารางเรียนที่บันทึกไว้</p>
+            <p class="text-xs text-slate-400">กดปุ่ม "เพิ่มภาพตารางเรียน" ด้านบนเพื่ออัปโหลดรูปตารางเรียนของคุณ</p>
+          </div>
+
+          <div id="scheduleImageDisplayBox" class="hidden space-y-3">
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 flex justify-center p-2">
+              <img id="savedScheduleImg" src="" onclick="viewImage(this.src)" title="คลิกเพื่อขยายดูภาพเต็มจอ"
+                class="max-h-[70vh] w-auto object-contain rounded-xl cursor-zoom-in shadow-sm">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span id="scheduleUpdatedAtText">อัปเดตล่าสุด: -</span>
+              <button type="button" onclick="openScheduleModalWithSavedImg()" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1">
+                <span>✨</span> นำเข้ารายวิชาจากตารางเรียนด้วย AI
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: ถังขยะ -->
       <div id="view-trash" class="hidden space-y-4 relative z-10">
         <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-200 p-4 rounded-2xl text-sm flex items-center gap-3 shadow-sm">
           <span class="text-xl">🗑️</span>
@@ -422,6 +487,22 @@
         <div id="trashList" class="space-y-3"></div>
       </div>
     </main>
+  </div>
+
+  <!-- MODAL: เพิ่มรายวิชาใหม่ (Custom Modal) -->
+  <div id="addSubjectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">📚 เพิ่มรายวิชาใหม่</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">กรอกชื่อรายวิชาที่ต้องการสร้างแฟ้มเก็บงาน</p>
+      <form onsubmit="submitNewSubjectModal(event)" class="space-y-4">
+        <input type="text" id="modalNewSubjectName" required placeholder="เช่น 01418113 การเขียนโปรแกรม" 
+          class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddSubjectModal()" class="px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl font-medium">ยกเลิก</button>
+          <button type="submit" id="btnSubmitNewSubject" class="px-5 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md">บันทึกรายวิชา</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL: แก้ไขข้อมูลงาน (Edit Task) -->
@@ -559,13 +640,35 @@
     let authMode = 'login';
     let subjects = [];
     let assignments = [];
+    let currentScheduleData = null;
     let currentTab = 'tasks';
     let selectedFolderId = null;
     let isColorblindMode = false;
     let feedbackTimer = null;
+    let confirmResolver = null;
 
     const vibrantColors = ['#ec4899', '#8b5cf6', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#6366f1'];
     const colorblindColors = ['#0072B2', '#E69F00', '#009E73', '#56B4E9', '#CC79A7', '#D55E00', '#332288', '#882255'];
+
+    // --- Custom Confirm Modal ---
+    function showConfirmModal(title, message) {
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+        document.getElementById('confirmModalTitle').innerText = title;
+        document.getElementById('confirmModalMessage').innerText = message;
+        document.getElementById('customConfirmModal').classList.remove('hidden');
+        document.getElementById('customConfirmModal').classList.add('flex');
+      });
+    }
+
+    function closeConfirmModal(result) {
+      document.getElementById('customConfirmModal').classList.add('hidden');
+      document.getElementById('customConfirmModal').classList.remove('flex');
+      if (confirmResolver) {
+        confirmResolver(result);
+        confirmResolver = null;
+      }
+    }
 
     // --- ฟังก์ชันแสดง Popup Animation สำเร็จแล้ว / ไม่สำเร็จ ---
     function showStatusAnimation(isSuccess, detailText = '') {
@@ -680,11 +783,13 @@
     }
 
     async function handleLogout() {
-      if (!confirm('ต้องการออกจากระบบใช่หรือไม่?')) return;
+      const ok = await showConfirmModal('ออกจากระบบ', 'ต้องการออกจากระบบบัญชีนี้ใช่หรือไม่?');
+      if (!ok) return;
       await sbClient.auth.signOut();
       currentUser = null;
       subjects = [];
       assignments = [];
+      currentScheduleData = null;
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -697,6 +802,7 @@
       document.getElementById('userEmailDisplay').innerText = user.email;
       document.getElementById('geminiApiKeyInput').value = localStorage.getItem(`gemini_api_key_${user.id}`) || '';
       fetchData();
+      fetchScheduleImage();
     }
 
     async function checkSession() {
@@ -706,6 +812,124 @@
         onUserLoggedIn(session.user);
       } else {
         document.getElementById('authScreen').classList.remove('hidden');
+      }
+    }
+
+    // --- จัดการภาพตารางเรียน (เพิ่ม / อัปเดต / ลบ) ---
+    async function fetchScheduleImage() {
+      if (!currentUser) return;
+      const { data } = await sbClient
+        .from('user_schedules')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      currentScheduleData = data || null;
+      renderScheduleView();
+    }
+
+    function renderScheduleView() {
+      const emptyBox = document.getElementById('scheduleImageEmptyState');
+      const displayBox = document.getElementById('scheduleImageDisplayBox');
+      const btnText = document.getElementById('btnUploadScheduleText');
+      const deleteBtn = document.getElementById('btnDeleteScheduleImg');
+      const imgEl = document.getElementById('savedScheduleImg');
+      const updatedText = document.getElementById('scheduleUpdatedAtText');
+
+      if (currentScheduleData && currentScheduleData.image_url) {
+        emptyBox.classList.add('hidden');
+        displayBox.classList.remove('hidden');
+        imgEl.src = currentScheduleData.image_url;
+        btnText.innerText = 'เปลี่ยนภาพตารางเรียน';
+        deleteBtn.classList.remove('hidden');
+        if (currentScheduleData.updated_at) {
+          updatedText.innerText = 'อัปเดตล่าสุด: ' + new Date(currentScheduleData.updated_at).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+        }
+      } else {
+        emptyBox.classList.remove('hidden');
+        displayBox.classList.add('hidden');
+        imgEl.src = '';
+        btnText.innerText = 'เพิ่มภาพตารางเรียน';
+        deleteBtn.classList.add('hidden');
+      }
+    }
+
+    async function uploadOrUpdateScheduleImage(e) {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+
+      const btn = document.getElementById('btnUploadScheduleImg');
+      const btnText = document.getElementById('btnUploadScheduleText');
+      const prevText = btnText.innerText;
+      btn.disabled = true;
+      btnText.innerText = 'กำลังอัปโหลด...';
+
+      try {
+        // ลบไฟล์เดิมใน Storage หากเป็นการอัปเดตเปลี่ยนรูป
+        if (currentScheduleData && currentScheduleData.file_path) {
+          await sbClient.storage.from('proofs').remove([currentScheduleData.file_path]);
+        }
+
+        const fileExt = file.name.split('.').pop();
+        const filePath = `${currentUser.id}/schedules/schedule_${Date.now()}.${fileExt}`;
+
+        const { error: uploadErr } = await sbClient.storage.from('proofs').upload(filePath, file);
+        if (uploadErr) throw uploadErr;
+
+        const { data: urlData } = sbClient.storage.from('proofs').getPublicUrl(filePath);
+        const publicUrl = urlData.publicUrl;
+
+        const { error: dbErr } = await sbClient.from('user_schedules').upsert({
+          user_id: currentUser.id,
+          image_url: publicUrl,
+          file_path: filePath,
+          updated_at: new Date().toISOString()
+        });
+
+        if (dbErr) throw dbErr;
+
+        await fetchScheduleImage();
+        showStatusAnimation(true, currentScheduleData ? 'อัปเดตภาพตารางเรียนเรียบร้อย' : 'เพิ่มภาพตารางเรียนเรียบร้อย');
+      } catch (err) {
+        showStatusAnimation(false, err.message);
+      } finally {
+        e.target.value = '';
+        btn.disabled = false;
+        renderScheduleView();
+      }
+    }
+
+    async function deleteScheduleImage() {
+      if (!currentScheduleData) return;
+      const ok = await showConfirmModal('ลบภาพตารางเรียน', 'ต้องการลบภาพตารางเรียนนี้ออกจากระบบใช่หรือไม่?');
+      if (!ok) return;
+
+      const btn = document.getElementById('btnDeleteScheduleImg');
+      btn.disabled = true;
+
+      try {
+        if (currentScheduleData.file_path) {
+          await sbClient.storage.from('proofs').remove([currentScheduleData.file_path]);
+        }
+        const { error } = await sbClient.from('user_schedules').delete().eq('user_id', currentUser.id);
+        if (error) throw error;
+
+        currentScheduleData = null;
+        renderScheduleView();
+        showStatusAnimation(true, 'ลบภาพตารางเรียนเรียบร้อย');
+      } catch (err) {
+        showStatusAnimation(false, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openScheduleModalWithSavedImg() {
+      openScheduleModal();
+      if (currentScheduleData && currentScheduleData.image_url) {
+        const previewImg = document.getElementById('schedulePreviewImg');
+        previewImg.src = currentScheduleData.image_url;
+        previewImg.classList.remove('hidden');
       }
     }
 
@@ -841,9 +1065,16 @@
       });
     }
 
+    async function urlToBase64(url) {
+      const res = await fetch(url);
+      const blob = await res.blob();
+      return { base64: await fileToBase64(blob), mimeType: blob.type || 'image/jpeg' };
+    }
+
     async function scanScheduleWithAI() {
       const apiKey = document.getElementById('geminiApiKeyInput').value.trim();
       const fileInput = document.getElementById('scheduleImageInput');
+      const previewImg = document.getElementById('schedulePreviewImg');
       const btn = document.getElementById('scanScheduleBtn');
 
       if (!apiKey) {
@@ -851,7 +1082,7 @@
         document.getElementById('geminiApiKeyInput').focus();
         return;
       }
-      if (!fileInput.files.length) {
+      if (!fileInput.files.length && previewImg.classList.contains('hidden')) {
         showStatusAnimation(false, 'กรุณาเลือกรูปภาพตารางเรียนก่อน');
         return;
       }
@@ -860,8 +1091,17 @@
       btn.disabled = true;
 
       try {
-        const file = fileInput.files[0];
-        const base64Data = await fileToBase64(file);
+        let base64Data, mimeType;
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          base64Data = await fileToBase64(file);
+          mimeType = file.type;
+        } else {
+          const fetched = await urlToBase64(previewImg.src);
+          base64Data = fetched.base64;
+          mimeType = fetched.mimeType;
+        }
+
         const prompt = `อ่านรูปตารางเรียนนี้แล้วดึงรายชื่อวิชาทั้งหมดออกมา (ไม่เอาชื่อซ้ำ, ไม่เอาเวลา/ห้องเรียน/ชื่ออาจารย์ เอาเฉพาะชื่อวิชา หรือ "รหัสวิชา ชื่อวิชา" ถ้ามีรหัสวิชา) ตอบกลับเป็น JSON Array ของข้อความเท่านั้น เช่น ["01418113 การเขียนโปรแกรม", "01999111 ศาสตร์แห่งแผ่นดิน"] ห้ามมีข้อความอื่นปน`;
 
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
@@ -871,7 +1111,7 @@
             contents: [{
               parts: [
                 { text: prompt },
-                { inline_data: { mime_type: file.type, data: base64Data } }
+                { inline_data: { mime_type: mimeType, data: base64Data } }
               ]
             }]
           })
@@ -1007,7 +1247,8 @@
 
     async function deleteSubject(e, id, name) {
       e.stopPropagation();
-      if (!confirm(`ต้องการลบรายวิชา "${name}" หรือไม่? (งานในวิชานี้จะไม่ถูกลบ)`)) return;
+      const ok = await showConfirmModal('ลบรายวิชา', `ต้องการลบรายวิชา "${name}" หรือไม่? (งานในวิชานี้จะไม่ถูกลบ)`);
+      if (!ok) return;
       const { error } = await sbClient.from('subjects').delete().eq('id', id);
       if (!error) {
         if (document.getElementById('taskSubject').value === id) {
@@ -1015,6 +1256,43 @@
         }
         fetchData();
         showStatusAnimation(true, 'ลบรายวิชาเรียบร้อย');
+      } else {
+        showStatusAnimation(false, error.message);
+      }
+    }
+
+    // --- Modal เพิ่มรายวิชาใหม่ ---
+    function addNewSubject() {
+      document.getElementById('modalNewSubjectName').value = '';
+      document.getElementById('addSubjectModal').classList.remove('hidden');
+      document.getElementById('addSubjectModal').classList.add('flex');
+      setTimeout(() => document.getElementById('modalNewSubjectName').focus(), 100);
+    }
+
+    function closeAddSubjectModal() {
+      document.getElementById('addSubjectModal').classList.add('hidden');
+      document.getElementById('addSubjectModal').classList.remove('flex');
+    }
+
+    async function submitNewSubjectModal(e) {
+      e.preventDefault();
+      const name = document.getElementById('modalNewSubjectName').value.trim();
+      const btn = document.getElementById('btnSubmitNewSubject');
+      if (!name) return;
+
+      btn.disabled = true;
+      btn.innerText = 'กำลังบันทึก...';
+
+      const color = vibrantColors[subjects.length % vibrantColors.length];
+      const { error } = await sbClient.from('subjects').insert([{ user_id: currentUser.id, name, color }]);
+
+      btn.disabled = false;
+      btn.innerText = 'บันทึกรายวิชา';
+
+      if (!error) {
+        closeAddSubjectModal();
+        fetchData();
+        showStatusAnimation(true, `เพิ่มรายวิชา "${name}" เรียบร้อย`);
       } else {
         showStatusAnimation(false, error.message);
       }
@@ -1285,7 +1563,8 @@
     }
 
     async function permanentDelete(id) {
-      if (!confirm('ยืนยันการลบถาวร? ข้อมูลและไฟล์หลักฐานของงานนี้จะถูกลบออกทั้งหมดและกู้คืนไม่ได้')) return;
+      const ok = await showConfirmModal('ยืนยันการลบถาวร', 'ข้อมูลและไฟล์หลักฐานของงานนี้จะถูกลบออกทั้งหมดและกู้คืนไม่ได้');
+      if (!ok) return;
       const { error } = await sbClient.from('assignments').delete().eq('id', id);
       if (!error) {
         fetchData();
@@ -1295,28 +1574,19 @@
       }
     }
 
-    async function addNewSubject() {
-      const name = prompt('กรอกชื่อรายวิชาใหม่:');
-      if (!name) return;
-      const color = vibrantColors[subjects.length % vibrantColors.length];
-      const { error } = await sbClient.from('subjects').insert([{ user_id: currentUser.id, name: name.trim(), color }]);
-      if (!error) {
-        fetchData();
-        showStatusAnimation(true, `เพิ่มรายวิชา "${name.trim()}" เรียบร้อย`);
-      } else {
-        showStatusAnimation(false, error.message);
-      }
-    }
-
     function switchTab(tab) {
       currentTab = tab;
-      ['tasks', 'folders', 'trash'].forEach(t => {
+      ['tasks', 'folders', 'schedule', 'trash'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
         document.getElementById(`tab-${t}`).className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
       });
       document.getElementById(`view-${tab}`).classList.remove('hidden');
       document.getElementById(`tab-${tab}`).className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
-      renderAll();
+      if (tab === 'schedule') {
+        fetchScheduleImage();
+      } else {
+        renderAll();
+      }
     }
 
     function viewImage(url) {
