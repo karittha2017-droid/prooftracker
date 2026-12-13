@@ -37,7 +37,6 @@
       background: rgba(30, 41, 59, 0.88);
       backdrop-filter: blur(12px);
     }
-
     /* ลูกเล่น Hover สำหรับปุ่มเพิ่มงาน */
     .btn-add-fancy {
       position: relative;
@@ -77,7 +76,6 @@
     .btn-add-fancy:hover .plus-icon {
       transform: rotate(90deg) scale(1.2);
     }
-
     /* ลูกเล่นน่ารักๆ สำหรับ Navigation Tabs */
     .nav-tab-cute {
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.25s ease;
@@ -93,7 +91,6 @@
       display: inline-block;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
     @keyframes cuteSparkle {
       0% { transform: scale(1) rotate(0deg); }
       40% { transform: scale(1.35) rotate(22deg); }
@@ -103,7 +100,6 @@
     #tab-tasks:hover .nav-icon {
       animation: cuteSparkle 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-
     @keyframes cuteFolderBounce {
       0%, 100% { transform: translateY(0) scale(1); }
       35% { transform: translateY(-5px) scale(1.22) rotate(-6deg); }
@@ -112,7 +108,6 @@
     #tab-folders:hover .nav-icon, #tab-schedule:hover .nav-icon {
       animation: cuteFolderBounce 0.5s ease-out forwards;
     }
-
     @keyframes cuteTrashWiggle {
       0%, 100% { transform: rotate(0deg) scale(1.15); }
       20% { transform: rotate(-16deg) scale(1.22); }
@@ -127,7 +122,6 @@
       transform: scale(1.15);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
     /* Animation แจ้งเตือน สำเร็จ / ไม่สำเร็จ */
     @keyframes popInBounce {
       0% { transform: scale(0.75); opacity: 0; }
@@ -179,7 +173,6 @@
   </style>
 </head>
 <body class="font-sans text-slate-800 dark:text-slate-100 pb-12 transition-colors duration-200">
-
   <!-- หน้าจอโหลดตรวจสอบสถานะล็อกอิน -->
   <div id="loadingScreen" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50">
     <div class="glass-card px-6 py-4 rounded-2xl shadow-xl text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-3">
@@ -238,11 +231,15 @@
             class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+            <button type="button" onclick="handleForgotPassword()" class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer">
+              ลืมรหัสผ่าน?
+            </button>
+          </div>
           <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" 
             class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none">
         </div>
-
         <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:opacity-95 text-white font-semibold rounded-xl text-sm shadow-lg transition cursor-pointer">
           เข้าสู่ระบบ
         </button>
@@ -275,16 +272,16 @@
         <!-- Navigation Tabs & Accessibility Controls -->
         <div class="flex items-center gap-1.5 order-2 lg:order-3 shrink-0 overflow-x-auto">
           <nav class="flex gap-1.5 bg-black/20 p-1 rounded-xl text-xs sm:text-sm backdrop-blur-sm">
-            <button onclick="switchTab('tasks')" id="tab-tasks" class="nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="switchTab('tasks')" id="tab-tasks" class="nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">✨</span><span>รายการงาน</span>
             </button>
-            <button onclick="switchTab('folders')" id="tab-folders" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="switchTab('folders')" id="tab-folders" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">📁</span><span>แฟ้มวิชา</span>
             </button>
-            <button onclick="switchTab('schedule')" id="tab-schedule" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="switchTab('schedule')" id="tab-schedule" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">📅</span><span>ตารางเรียน</span>
             </button>
-            <button onclick="switchTab('trash')" id="tab-trash" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="switchTab('trash')" id="tab-trash" class="nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
               <span class="nav-icon">🗑️</span><span>ถังขยะ</span><span id="trash-count" class="inline-block text-xs bg-white/25 px-1.5 py-0.5 rounded-full ml-0.5">0</span>
             </button>
           </nav>
@@ -363,7 +360,6 @@
                     <span>📷</span> นำเข้าจากรูปตารางเรียน (AI)
                   </button>
                 </div>
-
                 <div class="max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700" id="subjectDropdownList"></div>
               </div>
             </div>
@@ -414,10 +410,10 @@
             <span class="bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 p-1.5 rounded-xl">🗂️</span> แฟ้มแยกตามรายวิชา
           </h2>
           <div class="flex gap-2">
-            <button onclick="openScheduleModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-md transition">
+            <button type="button" onclick="openScheduleModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl flex items-center gap-1.5 shadow-md transition">
               <span>📷</span> นำเข้าจากตารางเรียน
             </button>
-            <button onclick="addNewSubject()" class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition">+ เพิ่มรายวิชา</button>
+            <button type="button" onclick="addNewSubject()" class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition">+ เพิ่มรายวิชา</button>
           </div>
         </div>
         <div id="folderList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
@@ -425,7 +421,7 @@
         <div id="folderDetail" class="hidden glass-card p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg">
           <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-200 dark:border-slate-700">
             <h3 id="selectedFolderTitle" class="text-lg font-bold text-slate-800 dark:text-slate-100"></h3>
-            <button onclick="closeFolder()" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-200">✕ ปิดแฟ้ม</button>
+            <button type="button" onclick="closeFolder()" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-200">✕ ปิดแฟ้ม</button>
           </div>
           <div id="folderTasksGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
         </div>
@@ -442,7 +438,6 @@
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">อัปโหลดภาพตารางเรียนเก็บไว้ดูได้ตลอด สามารถเปลี่ยนรูปหรือลบรูปได้ทุกเมื่อ</p>
             </div>
 
-            <!-- ปุ่มจัดการภาพตารางเรียน (เพิ่ม / เปลี่ยนรูป / ลบรูป) -->
             <div class="flex flex-wrap items-center gap-2">
               <input type="file" id="myScheduleUploadInput" accept="image/*" class="hidden" onchange="uploadOrUpdateScheduleImage(event)">
               <button type="button" onclick="document.getElementById('myScheduleUploadInput').click()" id="btnUploadScheduleImg"
@@ -456,7 +451,6 @@
             </div>
           </div>
 
-          <!-- พื้นที่แสดงภาพตารางเรียน -->
           <div id="scheduleImageEmptyState" class="py-14 text-center border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl bg-slate-50/50 dark:bg-slate-800/40 space-y-3">
             <span class="text-5xl block">🖼️</span>
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">ยังไม่มีภาพตารางเรียนที่บันทึกไว้</p>
@@ -489,7 +483,7 @@
     </main>
   </div>
 
-  <!-- MODAL: เพิ่มรายวิชาใหม่ (Custom Modal) -->
+  <!-- MODAL: เพิ่มรายวิชาใหม่ -->
   <div id="addSubjectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
       <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">📚 เพิ่มรายวิชาใหม่</h3>
@@ -505,7 +499,7 @@
     </div>
   </div>
 
-  <!-- MODAL: แก้ไขข้อมูลงาน (Edit Task) -->
+  <!-- MODAL: แก้ไขข้อมูลงาน -->
   <div id="editTaskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
       <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">✏️ แก้ไขรายละเอียดงาน</h3>
@@ -546,10 +540,9 @@
     <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-700">
       <div class="flex justify-between items-center mb-2">
         <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">📷 นำเข้ารายวิชาจากตารางเรียน</h3>
-        <button onclick="closeScheduleModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeScheduleModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-500 dark:text-slate-300 flex items-center justify-center">✕</button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">อัปโหลดรูปตารางเรียน ระบบจะใช้ Gemini AI อ่านชื่อวิชาทั้งหมดให้อัตโนมัติ</p>
-
       <div class="space-y-4">
         <div class="bg-blue-50/70 dark:bg-blue-950/40 p-3.5 rounded-2xl border border-blue-100 dark:border-blue-800/50">
           <div class="flex justify-between items-center mb-1.5">
@@ -559,19 +552,16 @@
           <input type="password" id="geminiApiKeyInput" onchange="saveGeminiKey(this.value)" placeholder="วางรหัส AIza... (ระบบจะจำไว้ให้อัตโนมัติ)" 
             class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-600 rounded-xl text-xs text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-blue-500">
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">เลือกรูปภาพตารางเรียน</label>
           <input type="file" id="scheduleImageInput" accept="image/*" onchange="previewScheduleImage(event)"
             class="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-100 dark:file:bg-blue-900/60 file:text-blue-800 dark:file:text-blue-200 hover:file:bg-blue-200">
           <img id="schedulePreviewImg" class="hidden mt-3 max-h-40 rounded-xl border dark:border-slate-600 mx-auto object-contain shadow-sm">
         </div>
-
         <button type="button" onclick="scanScheduleWithAI()" id="scanScheduleBtn"
           class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition shadow-md">
           ✨ สแกนอ่านรายวิชาจากรูปภาพ
         </button>
-
         <div id="extractedSubjectsSection" class="hidden space-y-3 pt-3 border-t dark:border-slate-700">
           <div class="flex justify-between items-center">
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">พบรายวิชาทั้งหมด (<span id="extractedCount">0</span> วิชา) — ติ๊กเลือกและแก้ไขชื่อได้:</span>
@@ -605,18 +595,15 @@
           </div>
           <input type="text" id="submitChannel" required placeholder="ระบุช่องทางการส่ง..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none">
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">ส่งให้ใคร</label>
           <input type="text" id="submittedTo" required placeholder="เช่น อ.สมชาย, หัวหน้าห้อง, ระบบ LMS" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none">
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">แนบหลักฐาน (รูปภาพ/สลิป/ไฟล์ - เว้นว่างไว้ก่อนได้)</label>
-          <input type="file" id="proofFileInput" accept="image/*,.pdf" class="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 dark:file:bg-blue-900/50 file:text-blue-700 dark:file:text-blue-300 hover:file:bg-blue-100">
+          <input type="file" id="proofFileInput" accept="image/*,.pdf" class="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 dark:file:bg-blue-900/50 file:text-blue-700 dark:text-blue-300 hover:file:bg-blue-100">
           <div id="existingProofs" class="mt-2 space-y-1"></div>
         </div>
-
         <div class="flex justify-end gap-2 pt-3 border-t dark:border-slate-700">
           <button type="button" onclick="closeSubmitModal()" class="px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl font-medium">ยกเลิก</button>
           <button type="submit" id="saveSubmitBtn" class="px-5 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md">บันทึกข้อมูล</button>
@@ -633,7 +620,6 @@
   <script>
     const SUPABASE_URL = 'https://tglfaqutyiqrrukixgph.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_07ByQuUZ-Cgidkvfc4U9Hw_Cl7l0a3z';
-
     const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentUser = null;
@@ -649,6 +635,15 @@
 
     const vibrantColors = ['#ec4899', '#8b5cf6', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#6366f1'];
     const colorblindColors = ['#0072B2', '#E69F00', '#009E73', '#56B4E9', '#CC79A7', '#D55E00', '#332288', '#882255'];
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
     // --- Custom Confirm Modal ---
     function showConfirmModal(title, message) {
@@ -670,10 +665,9 @@
       }
     }
 
-    // --- ฟังก์ชันแสดง Popup Animation สำเร็จแล้ว / ไม่สำเร็จ ---
+    // --- Popup Animation สำเร็จแล้ว / ไม่สำเร็จ ---
     function showStatusAnimation(isSuccess, detailText = '') {
       if (feedbackTimer) clearTimeout(feedbackTimer);
-
       const modal = document.getElementById('statusFeedbackModal');
       const card = document.getElementById('statusFeedbackCard');
       const iconBox = document.getElementById('statusIconContainer');
@@ -693,10 +687,8 @@
         mainText.className = 'text-xl font-bold text-emerald-600 dark:text-emerald-400';
         subText.innerText = detailText || '';
         closeBtn.classList.add('hidden');
-
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-
         feedbackTimer = setTimeout(() => {
           closeStatusFeedback();
         }, 1600);
@@ -713,10 +705,8 @@
         mainText.className = 'text-xl font-bold text-rose-600 dark:text-rose-400';
         subText.innerText = detailText || 'กรุณาตรวจสอบข้อมูลและลองใหม่อีกครั้ง';
         closeBtn.classList.remove('hidden');
-
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-
         feedbackTimer = setTimeout(() => {
           closeStatusFeedback();
         }, 3200);
@@ -729,13 +719,12 @@
       modal.classList.remove('flex');
     }
 
-    // --- ระบบยืนยันตัวตน (Authentication) ---
+    // --- ระบบยืนยันตัวตน & รีเซ็ตรหัสผ่าน ---
     function setAuthMode(mode) {
       authMode = mode;
       const btnLogin = document.getElementById('btnModeLogin');
       const btnReg = document.getElementById('btnModeRegister');
       const submitBtn = document.getElementById('authSubmitBtn');
-
       if (mode === 'login') {
         btnLogin.className = 'py-2 rounded-lg bg-white dark:bg-slate-700 text-purple-700 dark:text-white shadow-sm transition';
         btnReg.className = 'py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 transition';
@@ -747,15 +736,31 @@
       }
     }
 
+    async function handleForgotPassword() {
+      const emailInput = document.getElementById('authEmail');
+      const email = emailInput.value.trim();
+      if (!email) {
+        showStatusAnimation(false, 'กรุณากรอกอีเมลในช่องอีเมลก่อน แล้วกดลืมรหัสผ่าน');
+        emailInput.focus();
+        return;
+      }
+      try {
+        const redirectTo = window.location.protocol.startsWith('http') ? window.location.href : undefined;
+        const { error } = await sbClient.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+        if (error) throw error;
+        showStatusAnimation(true, 'ส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลแล้ว');
+      } catch (err) {
+        showStatusAnimation(false, err.message || 'ส่งอีเมลรีเซ็ตรหัสผ่านไม่สำเร็จ');
+      }
+    }
+
     async function handleAuthSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
       const submitBtn = document.getElementById('authSubmitBtn');
-
       submitBtn.disabled = true;
       submitBtn.innerText = '⏳ กำลังดำเนินการ...';
-
       try {
         let result;
         if (authMode === 'login') {
@@ -763,7 +768,6 @@
         } else {
           result = await sbClient.auth.signUp({ email, password });
         }
-
         if (result.error) throw result.error;
         if (result.data && result.data.user) {
           onUserLoggedIn(result.data.user);
@@ -790,6 +794,7 @@
       subjects = [];
       assignments = [];
       currentScheduleData = null;
+      selectedFolderId = null;
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -806,16 +811,21 @@
     }
 
     async function checkSession() {
-      const { data: { session } } = await sbClient.auth.getSession();
-      document.getElementById('loadingScreen').classList.add('hidden');
-      if (session && session.user) {
-        onUserLoggedIn(session.user);
-      } else {
+      try {
+        const { data: { session } } = await sbClient.auth.getSession();
+        document.getElementById('loadingScreen').classList.add('hidden');
+        if (session && session.user) {
+          onUserLoggedIn(session.user);
+        } else {
+          document.getElementById('authScreen').classList.remove('hidden');
+        }
+      } catch (err) {
+        document.getElementById('loadingScreen').classList.add('hidden');
         document.getElementById('authScreen').classList.remove('hidden');
       }
     }
 
-    // --- จัดการภาพตารางเรียน (เพิ่ม / อัปเดต / ลบ) ---
+    // --- จัดการภาพตารางเรียน ---
     async function fetchScheduleImage() {
       if (!currentUser) return;
       const { data } = await sbClient
@@ -823,7 +833,6 @@
         .select('*')
         .eq('user_id', currentUser.id)
         .maybeSingle();
-
       currentScheduleData = data || null;
       renderScheduleView();
     }
@@ -857,37 +866,27 @@
     async function uploadOrUpdateScheduleImage(e) {
       const file = e.target.files[0];
       if (!file || !currentUser) return;
-
       const btn = document.getElementById('btnUploadScheduleImg');
       const btnText = document.getElementById('btnUploadScheduleText');
-      const prevText = btnText.innerText;
       btn.disabled = true;
       btnText.innerText = 'กำลังอัปโหลด...';
-
       try {
-        // ลบไฟล์เดิมใน Storage หากเป็นการอัปเดตเปลี่ยนรูป
         if (currentScheduleData && currentScheduleData.file_path) {
           await sbClient.storage.from('proofs').remove([currentScheduleData.file_path]);
         }
-
         const fileExt = file.name.split('.').pop();
         const filePath = `${currentUser.id}/schedules/schedule_${Date.now()}.${fileExt}`;
-
         const { error: uploadErr } = await sbClient.storage.from('proofs').upload(filePath, file);
         if (uploadErr) throw uploadErr;
-
         const { data: urlData } = sbClient.storage.from('proofs').getPublicUrl(filePath);
         const publicUrl = urlData.publicUrl;
-
         const { error: dbErr } = await sbClient.from('user_schedules').upsert({
           user_id: currentUser.id,
           image_url: publicUrl,
           file_path: filePath,
           updated_at: new Date().toISOString()
         });
-
         if (dbErr) throw dbErr;
-
         await fetchScheduleImage();
         showStatusAnimation(true, currentScheduleData ? 'อัปเดตภาพตารางเรียนเรียบร้อย' : 'เพิ่มภาพตารางเรียนเรียบร้อย');
       } catch (err) {
@@ -903,17 +902,14 @@
       if (!currentScheduleData) return;
       const ok = await showConfirmModal('ลบภาพตารางเรียน', 'ต้องการลบภาพตารางเรียนนี้ออกจากระบบใช่หรือไม่?');
       if (!ok) return;
-
       const btn = document.getElementById('btnDeleteScheduleImg');
       btn.disabled = true;
-
       try {
         if (currentScheduleData.file_path) {
           await sbClient.storage.from('proofs').remove([currentScheduleData.file_path]);
         }
         const { error } = await sbClient.from('user_schedules').delete().eq('user_id', currentUser.id);
         if (error) throw error;
-
         currentScheduleData = null;
         renderScheduleView();
         showStatusAnimation(true, 'ลบภาพตารางเรียนเรียบร้อย');
@@ -966,7 +962,6 @@
       const header = document.getElementById('mainHeader');
       const topBar = document.getElementById('topAccentBar');
       const addBtn = document.getElementById('quickAddBtn');
-
       if (isColorblindMode) {
         htmlEl.classList.add('cb-mode');
         btn.classList.add('bg-amber-400', 'text-slate-900', 'border-amber-300');
@@ -1010,11 +1005,13 @@
     function setToday() {
       document.getElementById('taskDueDate').value = new Date().toISOString().split('T')[0];
     }
+
     function setTomorrow() {
       const d = new Date();
       d.setDate(d.getDate() + 1);
       document.getElementById('taskDueDate').value = d.toISOString().split('T')[0];
     }
+
     setToday();
 
     function toggleExtraDetails() {
@@ -1076,7 +1073,6 @@
       const fileInput = document.getElementById('scheduleImageInput');
       const previewImg = document.getElementById('schedulePreviewImg');
       const btn = document.getElementById('scanScheduleBtn');
-
       if (!apiKey) {
         showStatusAnimation(false, 'กรุณาใส่ Gemini API Key ก่อน');
         document.getElementById('geminiApiKeyInput').focus();
@@ -1086,10 +1082,8 @@
         showStatusAnimation(false, 'กรุณาเลือกรูปภาพตารางเรียนก่อน');
         return;
       }
-
       btn.innerText = '⏳ AI กำลังอ่านตารางเรียน...';
       btn.disabled = true;
-
       try {
         let base64Data, mimeType;
         if (fileInput.files.length > 0) {
@@ -1101,9 +1095,7 @@
           base64Data = fetched.base64;
           mimeType = fetched.mimeType;
         }
-
         const prompt = `อ่านรูปตารางเรียนนี้แล้วดึงรายชื่อวิชาทั้งหมดออกมา (ไม่เอาชื่อซ้ำ, ไม่เอาเวลา/ห้องเรียน/ชื่ออาจารย์ เอาเฉพาะชื่อวิชา หรือ "รหัสวิชา ชื่อวิชา" ถ้ามีรหัสวิชา) ตอบกลับเป็น JSON Array ของข้อความเท่านั้น เช่น ["01418113 การเขียนโปรแกรม", "01999111 ศาสตร์แห่งแผ่นดิน"] ห้ามมีข้อความอื่นปน`;
-
         const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1116,29 +1108,24 @@
             }]
           })
         });
-
         const result = await response.json();
         if (result.error) throw new Error(result.error.message);
-
         let text = result.candidates[0].content.parts[0].text;
         text = text.replace(/```json|```/g, '').trim();
         const subjectNames = JSON.parse(text);
-
         if (!Array.isArray(subjectNames) || subjectNames.length === 0) {
           showStatusAnimation(false, 'ไม่พบรายชื่อวิชาในรูปภาพนี้');
           return;
         }
-
         document.getElementById('extractedCount').innerText = subjectNames.length;
         const listDiv = document.getElementById('extractedSubjectsList');
         listDiv.innerHTML = subjectNames.map((name, idx) => `
           <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700/60 p-2 rounded-xl border border-slate-200 dark:border-slate-600">
             <input type="checkbox" checked id="ext-chk-${idx}" class="w-4 h-4 text-blue-600 rounded">
-            <input type="text" id="ext-name-${idx}" value="${name.replace(/"/g, '&quot;')}" 
+            <input type="text" id="ext-name-${idx}" value="${escapeAttr(name)}" 
               class="flex-1 px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-blue-500">
           </div>
         `).join('');
-
         document.getElementById('extractedSubjectsSection').classList.remove('hidden');
       } catch (err) {
         showStatusAnimation(false, err.message);
@@ -1152,7 +1139,6 @@
       const btn = document.getElementById('saveExtractedBtn');
       const listDiv = document.getElementById('extractedSubjectsList');
       const rows = listDiv.children.length;
-      
       const toInsert = [];
       for (let i = 0; i < rows; i++) {
         const chk = document.getElementById(`ext-chk-${i}`);
@@ -1165,20 +1151,15 @@
           });
         }
       }
-
       if (toInsert.length === 0) {
         showStatusAnimation(false, 'กรุณาเลือกอย่างน้อย 1 รายวิชา');
         return;
       }
-
       btn.innerText = 'กำลังบันทึก...';
       btn.disabled = true;
-
       const { data, error } = await sbClient.from('subjects').insert(toInsert).select();
-      
       btn.innerText = '✓ บันทึกรายวิชาที่เลือกลงระบบ';
       btn.disabled = false;
-
       if (!error) {
         closeScheduleModal();
         await fetchData();
@@ -1225,16 +1206,12 @@
         input.focus();
         return;
       }
-
       btn.innerText = '...';
       btn.disabled = true;
-
       const color = vibrantColors[subjects.length % vibrantColors.length];
       const { data, error } = await sbClient.from('subjects').insert([{ user_id: currentUser.id, name, color }]).select();
-      
       btn.innerText = 'บันทึก';
       btn.disabled = false;
-
       if (!error && data && data.length > 0) {
         input.value = '';
         await fetchData();
@@ -1245,8 +1222,10 @@
       }
     }
 
-    async function deleteSubject(e, id, name) {
-      e.stopPropagation();
+    async function deleteSubject(e, id) {
+      if (e) e.stopPropagation();
+      const sub = subjects.find(s => s.id === id);
+      const name = sub ? sub.name : 'รายวิชานี้';
       const ok = await showConfirmModal('ลบรายวิชา', `ต้องการลบรายวิชา "${name}" หรือไม่? (งานในวิชานี้จะไม่ถูกลบ)`);
       if (!ok) return;
       const { error } = await sbClient.from('subjects').delete().eq('id', id);
@@ -1254,6 +1233,7 @@
         if (document.getElementById('taskSubject').value === id) {
           document.getElementById('taskSubject').value = '';
         }
+        if (selectedFolderId === id) closeFolder();
         fetchData();
         showStatusAnimation(true, 'ลบรายวิชาเรียบร้อย');
       } else {
@@ -1279,16 +1259,12 @@
       const name = document.getElementById('modalNewSubjectName').value.trim();
       const btn = document.getElementById('btnSubmitNewSubject');
       if (!name) return;
-
       btn.disabled = true;
       btn.innerText = 'กำลังบันทึก...';
-
       const color = vibrantColors[subjects.length % vibrantColors.length];
       const { error } = await sbClient.from('subjects').insert([{ user_id: currentUser.id, name, color }]);
-
       btn.disabled = false;
       btn.innerText = 'บันทึกรายวิชา';
-
       if (!error) {
         closeAddSubjectModal();
         fetchData();
@@ -1304,7 +1280,6 @@
       if (subData) {
         subjects = subData;
         renderSubjectDropdown();
-
         const currentVal = document.getElementById('taskSubject').value;
         if (subjects.length > 0 && (!currentVal || !subjects.find(s => s.id === currentVal))) {
           selectSubject(subjects[0].id);
@@ -1313,12 +1288,10 @@
           document.getElementById('selectedSubjectDot').style.backgroundColor = '#cbd5e1';
         }
       }
-
       const { data: taskData } = await sbClient
         .from('assignments')
         .select('*, subjects(name, color), proof_files(*)')
         .order('due_date', { ascending: true });
-      
       if (taskData) {
         assignments = taskData;
         renderAll();
@@ -1330,12 +1303,12 @@
       list.innerHTML = subjects.map((s, idx) => {
         const displayColor = getSubjectColor(s, idx);
         return `
-          <div onclick="selectSubject('${s.id}')" class="flex items-center justify-between px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl cursor-pointer group transition">
+          <div onclick="selectSubject('${escapeAttr(s.id)}')" class="flex items-center justify-between px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl cursor-pointer group transition">
             <div class="flex items-center gap-2 truncate">
               <span class="w-3 h-3 rounded-full shrink-0 shadow-sm" style="background-color: ${displayColor}"></span>
-              <span class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">${s.name}</span>
+              <span class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">${escapeAttr(s.name)}</span>
             </div>
-            <button type="button" onclick="deleteSubject(event, '${s.id}', '${s.name}')" title="ลบวิชานี้" 
+            <button type="button" onclick="deleteSubject(event, '${escapeAttr(s.id)}')" title="ลบวิชานี้" 
               class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-amber-600 text-xs px-1.5 transition">✕</button>
           </div>
         `;
@@ -1350,7 +1323,6 @@
       const due_date = document.getElementById('taskDueDate').value;
       const due_time = document.getElementById('taskDueTime').value || '23:59';
       const description = document.getElementById('taskDescription').value.trim();
-
       if (!title) {
         document.getElementById('taskTitle').focus();
         return;
@@ -1360,13 +1332,10 @@
         toggleSubjectDropdown();
         return;
       }
-
       const payload = { user_id: currentUser.id, title, subject_id, due_date };
       if (due_time) payload.due_time = due_time;
       if (description) payload.description = description;
-
       const { data, error } = await sbClient.from('assignments').insert([payload]).select();
-      
       if (!error) {
         document.getElementById('taskTitle').value = '';
         document.getElementById('taskDescription').value = '';
@@ -1403,16 +1372,13 @@
     function openEditTaskModal(taskId) {
       const task = assignments.find(t => t.id === taskId);
       if (!task) return;
-
       document.getElementById('editTaskId').value = task.id;
       document.getElementById('editTaskTitle').value = task.title;
       document.getElementById('editTaskDueDate').value = task.due_date;
       document.getElementById('editTaskDueTime').value = task.due_time || '23:59';
       document.getElementById('editTaskDescription').value = task.description || '';
-
       const subSelect = document.getElementById('editTaskSubject');
-      subSelect.innerHTML = subjects.map(s => `<option value="${s.id}" ${s.id === task.subject_id ? 'selected' : ''}>${s.name}</option>`).join('');
-
+      subSelect.innerHTML = subjects.map(s => `<option value="${escapeAttr(s.id)}" ${s.id === task.subject_id ? 'selected' : ''}>${escapeAttr(s.name)}</option>`).join('');
       document.getElementById('editTaskModal').classList.remove('hidden');
       document.getElementById('editTaskModal').classList.add('flex');
     }
@@ -1430,11 +1396,9 @@
       const due_date = document.getElementById('editTaskDueDate').value;
       const due_time = document.getElementById('editTaskDueTime').value || '23:59';
       const description = document.getElementById('editTaskDescription').value.trim();
-
       const { error } = await sbClient.from('assignments').update({
         title, subject_id, due_date, due_time, description
       }).eq('id', id);
-
       if (!error) {
         closeEditTaskModal();
         fetchData();
@@ -1448,26 +1412,23 @@
     function openSubmitModal(taskId) {
       const task = assignments.find(t => t.id === taskId);
       if (!task) return;
-
       document.getElementById('modalTaskId').value = task.id;
       document.getElementById('modalTaskTitle').innerText = task.title;
       document.getElementById('submitChannel').value = task.submit_channel || '';
       document.getElementById('submittedTo').value = task.submitted_to || '';
       document.getElementById('proofFileInput').value = '';
-
       const existingDiv = document.getElementById('existingProofs');
       if (task.proof_files && task.proof_files.length > 0) {
         existingDiv.innerHTML = '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300">หลักฐานที่แนบไว้แล้ว:</p>' + 
           task.proof_files.map(f => `
             <div class="flex items-center justify-between bg-sky-50/70 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 px-3 py-1.5 rounded-xl text-xs">
-              <a href="${f.file_url}" target="_blank" class="text-blue-700 dark:text-blue-300 font-medium underline truncate max-w-[200px]">${f.file_name}</a>
+              <a href="${escapeAttr(f.file_url)}" target="_blank" class="text-blue-700 dark:text-blue-300 font-medium underline truncate max-w-[200px]">${escapeAttr(f.file_name)}</a>
               <span class="text-sky-700 dark:text-sky-300 font-semibold">✓ มีไฟล์</span>
             </div>
           `).join('');
       } else {
         existingDiv.innerHTML = '';
       }
-
       document.getElementById('submitModal').classList.remove('hidden');
       document.getElementById('submitModal').classList.add('flex');
     }
@@ -1486,7 +1447,6 @@
       const btn = document.getElementById('saveSubmitBtn');
       btn.innerText = 'กำลังบันทึก...';
       btn.disabled = true;
-
       const id = document.getElementById('modalTaskId').value;
       const submit_channel = document.getElementById('submitChannel').value;
       const submitted_to = document.getElementById('submittedTo').value;
@@ -1510,7 +1470,6 @@
         const file = fileInput.files[0];
         const fileExt = file.name.split('.').pop();
         const filePath = `${currentUser.id}/${id}/${Date.now()}.${fileExt}`;
-
         const { error: uploadError } = await sbClient.storage.from('proofs').upload(filePath, file);
         if (!uploadError) {
           const { data: urlData } = sbClient.storage.from('proofs').getPublicUrl(filePath);
@@ -1520,7 +1479,6 @@
             file_url: urlData.publicUrl,
             file_name: file.name
           }]);
-
           if (proofDbErr) {
             btn.innerText = 'บันทึกข้อมูล';
             btn.disabled = false;
@@ -1577,11 +1535,16 @@
     function switchTab(tab) {
       currentTab = tab;
       ['tasks', 'folders', 'schedule', 'trash'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+        const viewEl = document.getElementById(`view-${t}`);
+        const tabBtn = document.getElementById(`tab-${t}`);
+        if (viewEl) viewEl.classList.add('hidden');
+        if (tabBtn) tabBtn.className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-medium text-white hover:bg-white/20 whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
       });
-      document.getElementById(`view-${tab}`).classList.remove('hidden');
-      document.getElementById(`tab-${tab}`).className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+      const activeView = document.getElementById(`view-${tab}`);
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      if (activeView) activeView.classList.remove('hidden');
+      if (activeBtn) activeBtn.className = 'nav-tab-cute px-3 py-1.5 rounded-lg font-semibold bg-white text-purple-700 shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+
       if (tab === 'schedule') {
         fetchScheduleImage();
       } else {
@@ -1602,7 +1565,7 @@
     }
 
     function renderAll() {
-      const keyword = document.getElementById('searchInput').value.toLowerCase();
+      const keyword = (document.getElementById('searchInput').value || '').toLowerCase();
       const activeTasks = assignments.filter(t => !t.deleted_at);
       const trashedTasks = assignments.filter(t => t.deleted_at);
       document.getElementById('trash-count').innerText = trashedTasks.length;
@@ -1626,7 +1589,6 @@
       });
 
       const todayStr = new Date().toISOString().split('T')[0];
-
       const groups = isColorblindMode ? {
         overdue: { title: '🔥 เลยกำหนดส่ง (เร่งด่วน)', items: [], color: 'text-orange-700 dark:text-amber-400', badgeBg: 'bg-amber-200 dark:bg-amber-900 text-orange-950 dark:text-amber-200' },
         today: { title: '⚡ กำหนดส่งวันนี้', items: [], color: 'text-sky-700 dark:text-sky-300', badgeBg: 'bg-sky-100 dark:bg-sky-900 text-sky-900 dark:text-sky-200' },
@@ -1673,21 +1635,25 @@
         const doneCount = subTasks.filter(t => t.status === 'submitted').length;
         const displayColor = getSubjectColor(s, idx);
         return `
-          <div onclick="openFolder('${s.id}')" style="border-left: 6px solid ${displayColor}" 
+          <div onclick="openFolder('${escapeAttr(s.id)}', true)" style="border-left: 6px solid ${displayColor}" 
             class="glass-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer transition flex items-center justify-between">
             <div class="flex items-center gap-3.5 truncate">
               <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0" style="background-color: ${displayColor}">📁</div>
               <div class="truncate">
-                <h3 class="font-semibold text-slate-800 dark:text-slate-100 truncate">${s.name}</h3>
+                <h3 class="font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeAttr(s.name)}</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ส่งแล้ว <span class="font-bold text-blue-700 dark:text-blue-300">${doneCount}</span> / ${subTasks.length} งาน</p>
               </div>
             </div>
             <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">เปิดดู →</span>
           </div>
         `;
-      }).join('');
+      }).join('') || `
+        <div class="glass-card rounded-2xl p-8 text-center col-span-full border border-slate-200 dark:border-slate-700">
+          <p class="text-sm text-slate-500 dark:text-slate-400">ยังไม่มีรายวิชา กด "+ เพิ่มรายวิชา" หรือ "นำเข้าจากตารางเรียน" ได้เลยครับ</p>
+        </div>
+      `;
 
-      if (selectedFolderId) openFolder(selectedFolderId);
+      if (selectedFolderId) openFolder(selectedFolderId, false);
 
       const trashList = document.getElementById('trashList');
       trashList.innerHTML = trashedTasks.map(t => {
@@ -1696,12 +1662,12 @@
         return `
           <div class="glass-card p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div>
-              <span class="text-xs px-2.5 py-0.5 rounded-full font-medium text-white" style="background-color: ${displayColor}">${t.subjects ? t.subjects.name : 'ไม่ระบุวิชา'}</span>
-              <h4 class="font-medium mt-1.5 line-through text-slate-400 dark:text-slate-500">${t.title}</h4>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-medium text-white" style="background-color: ${displayColor}">${escapeAttr(t.subjects ? t.subjects.name : 'ไม่ระบุวิชา')}</span>
+              <h4 class="font-medium mt-1.5 line-through text-slate-400 dark:text-slate-500">${escapeAttr(t.title)}</h4>
             </div>
             <div class="flex gap-2">
-              <button onclick="restoreFromTrash('${t.id}')" class="px-3.5 py-1.5 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 border border-sky-200 dark:border-sky-800 rounded-xl text-xs font-semibold transition">↩ กู้คืนงาน</button>
-              <button onclick="permanentDelete('${t.id}')" class="px-3.5 py-1.5 bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 border border-amber-300 dark:border-amber-800 rounded-xl text-xs font-semibold transition">ลบถาวร</button>
+              <button type="button" onclick="restoreFromTrash('${escapeAttr(t.id)}')" class="px-3.5 py-1.5 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 border border-sky-200 dark:border-sky-800 rounded-xl text-xs font-semibold transition">↩ กู้คืนงาน</button>
+              <button type="button" onclick="permanentDelete('${escapeAttr(t.id)}')" class="px-3.5 py-1.5 bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 border border-amber-300 dark:border-amber-800 rounded-xl text-xs font-semibold transition">ลบถาวร</button>
             </div>
           </div>
         `;
@@ -1715,7 +1681,6 @@
       const subIdx = getSubjectIndex(t.subject_id);
       const subColor = getSubjectColor(t.subjects, subIdx);
       const timeLabel = t.due_time ? ` เวลา ${t.due_time} น.` : '';
-
       let statusBadge = '';
       if (isSubmitted && hasProof) {
         statusBadge = isColorblindMode
@@ -1724,9 +1689,8 @@
       } else if (isSubmitted && !hasProof) {
         statusBadge = `<span class="text-xs bg-amber-200 dark:bg-amber-950 text-amber-950 dark:text-amber-200 border border-amber-400 dark:border-amber-700 px-2.5 py-0.5 rounded-full font-bold animate-pulse">⚠️ ส่งแล้ว (ขาดหลักฐาน)</span>`;
       } else {
-        statusBadge = `<span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 rounded-full font-medium">📅 กำหนดส่ง: ${t.due_date}${timeLabel}</span>`;
+        statusBadge = `<span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-0.5 rounded-full font-medium">📅 กำหนดส่ง: ${escapeAttr(t.due_date)}${escapeAttr(timeLabel)}</span>`;
       }
-
       const actionBtnClass = isSubmitted && !hasProof
         ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm font-bold'
         : (isColorblindMode
@@ -1737,80 +1701,80 @@
         <div style="border-left: 6px solid ${subColor}" class="glass-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1.5 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs text-white px-2.5 py-0.5 rounded-full font-semibold shadow-sm" style="background-color: ${subColor}">${subName}</span>
+              <span class="text-xs text-white px-2.5 py-0.5 rounded-full font-semibold shadow-sm" style="background-color: ${subColor}">${escapeAttr(subName)}</span>
               ${statusBadge}
             </div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-100 text-base">${t.title}</h3>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-100 text-base">${escapeAttr(t.title)}</h3>
             ${t.description ? `
               <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-700 break-words">${linkifyText(t.description)}</p>
             ` : ''}
             ${isSubmitted ? `
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                ส่งทาง: <b class="text-slate-700 dark:text-slate-200">${t.submit_channel || '-'}</b> | ให้: <b class="text-slate-700 dark:text-slate-200">${t.submitted_to || '-'}</b> 
+                ส่งทาง: <b class="text-slate-700 dark:text-slate-200">${escapeAttr(t.submit_channel || '-')}</b> | ให้: <b class="text-slate-700 dark:text-slate-200">${escapeAttr(t.submitted_to || '-')}</b> 
                 ${t.submitted_at ? `<span class="text-slate-400">(${new Date(t.submitted_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })})</span>` : ''}
               </p>
             ` : ''}
           </div>
-
           <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
             ${hasProof ? `
-              <button onclick="viewImage('${t.proof_files[0].file_url}')" class="px-3 py-1.5 bg-sky-50 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 hover:bg-sky-100 border border-sky-200 dark:border-sky-800 rounded-xl text-xs font-semibold transition">🖼️ ดูหลักฐาน</button>
+              <button type="button" onclick="viewImage('${escapeAttr(t.proof_files[0].file_url)}')" class="px-3 py-1.5 bg-sky-50 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 hover:bg-sky-100 border border-sky-200 dark:border-sky-800 rounded-xl text-xs font-semibold transition">🖼️ ดูหลักฐาน</button>
             ` : ''}
-            <button onclick="openSubmitModal('${t.id}')" class="px-3 py-1.5 ${actionBtnClass} rounded-xl text-xs transition">
+            <button type="button" onclick="openSubmitModal('${escapeAttr(t.id)}')" class="px-3 py-1.5 ${actionBtnClass} rounded-xl text-xs transition">
               ${isSubmitted ? (hasProof ? 'แก้ไขหลักฐาน' : '+ แนบหลักฐาน') : '✓ บันทึกการส่ง'}
             </button>
-            <button onclick="openEditTaskModal('${t.id}')" title="แก้ไขข้อมูลงาน" class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-xl transition">✏️</button>
-            <button onclick="moveToTrash('${t.id}')" title="ย้ายลงถังขยะ" class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-xl transition">🗑️</button>
+            <button type="button" onclick="openEditTaskModal('${escapeAttr(t.id)}')" title="แก้ไขข้อมูลงาน" class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-xl transition">✏️</button>
+            <button type="button" onclick="moveToTrash('${escapeAttr(t.id)}')" title="ย้ายลงถังขยะ" class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-xl transition">🗑️</button>
           </div>
         </div>
       `;
     }
 
-    function openFolder(subjectId) {
+    function openFolder(subjectId, shouldScroll = false) {
       selectedFolderId = subjectId;
       const subIdx = getSubjectIndex(subjectId);
       const subject = subjects[subIdx];
       if (!subject) return;
-
       const displayColor = getSubjectColor(subject, subIdx);
       const subTasks = assignments.filter(t => !t.deleted_at && t.subject_id === subjectId);
-      document.getElementById('selectedFolderTitle').innerHTML = `<span style="color:${displayColor}">●</span> แฟ้มวิชา: ${subject.name} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">(${subTasks.length} งาน)</span>`;
-      document.getElementById('folderDetail').classList.remove('hidden');
+      document.getElementById('selectedFolderTitle').innerHTML = `<span style="color:${displayColor}">●</span> แฟ้มวิชา: ${escapeAttr(subject.name)} <span class="text-sm font-normal text-slate-500 dark:text-slate-400">(${subTasks.length} งาน)</span>`;
+      const detailBox = document.getElementById('folderDetail');
+      detailBox.classList.remove('hidden');
 
       const grid = document.getElementById('folderTasksGrid');
       grid.innerHTML = subTasks.map(t => {
         const hasProof = t.proof_files && t.proof_files.length > 0;
         const isSubmitted = t.status === 'submitted';
         const thumbUrl = hasProof ? t.proof_files[0].file_url : null;
-
         const badgeStyle = isSubmitted
           ? (hasProof ? (isColorblindMode ? 'bg-blue-700 text-white' : 'bg-emerald-500 text-white') : 'bg-amber-500 text-slate-950 font-bold')
           : 'bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200';
-
         return `
           <div class="border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition flex flex-col">
             <div class="h-36 bg-slate-100 dark:bg-slate-700/60 flex items-center justify-center relative overflow-hidden">
               ${thumbUrl 
-                ? `<img src="${thumbUrl}" onclick="viewImage('${thumbUrl}')" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition">` 
+                ? `<img src="${escapeAttr(thumbUrl)}" onclick="viewImage('${escapeAttr(thumbUrl)}')" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition">` 
                 : `<span class="text-slate-500 dark:text-slate-300 text-xs font-medium">${isSubmitted ? '⚠️ ไม่มีภาพหลักฐาน' : '📝 ยังไม่ส่งงาน'}</span>`
               }
               <span class="absolute top-2.5 right-2.5 text-[11px] px-2.5 py-0.5 rounded-full font-semibold shadow-sm ${badgeStyle}">
                 ${isSubmitted ? (hasProof ? '✓ ส่งแล้ว + มีหลักฐาน' : '⚠️ ส่งแล้ว (ขาดหลักฐาน)') : 'ยังไม่ส่ง'}
               </span>
             </div>
-
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-100 line-clamp-2">${t.title}</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">กำหนดส่ง: ${t.due_date} ${t.due_time ? `(${t.due_time} น.)` : ''}</p>
+                <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-100 line-clamp-2">${escapeAttr(t.title)}</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">กำหนดส่ง: ${escapeAttr(t.due_date)} ${t.due_time ? `(${escapeAttr(t.due_time)} น.)` : ''}</p>
               </div>
-              <button onclick="openSubmitModal('${t.id}')" class="mt-3 w-full py-1.5 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 rounded-xl text-xs font-semibold transition">
+              <button type="button" onclick="openSubmitModal('${escapeAttr(t.id)}')" class="mt-3 w-full py-1.5 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 rounded-xl text-xs font-semibold transition">
                 จัดการ / แนบหลักฐาน
               </button>
             </div>
           </div>
         `;
       }).join('') || '<p class="text-sm text-slate-400 col-span-3 text-center py-6">ยังไม่มีงานในวิชานี้</p>';
+
+      if (shouldScroll && detailBox) {
+        detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function closeFolder() {
